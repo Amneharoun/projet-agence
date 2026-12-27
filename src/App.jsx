@@ -2,32 +2,52 @@ import { useState } from "react";
 import { Link, NavLink, Route, Routes } from "react-router-dom";
 import Admin from "./Admin.jsx";
 
-const API_URL = "http://localhost:4000";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
 const destinations = [
   {
-    name: "Lacs d'Ounianga",
-    location: "Nord-Est du Tchad",
+    name: "Paris",
+    location: "France · Europe",
     description:
-      "Découvrez un ensemble de lacs sahariens aux couleurs et paysages exceptionnels.",
-    icon: "🏜️",
+      "Découvrez les monuments, les musées et les quartiers emblématiques de la capitale française.",
+    icon: "🗼",
   },
   {
-    name: "Parc national de Zakouma",
-    location: "Sud-Est du Tchad",
+    name: "Dubaï",
+    location: "Émirats arabes unis · Moyen-Orient",
     description:
-      "Partez à la découverte de la faune et des grands espaces du Tchad.",
-    icon: "🐘",
+      "Profitez d’une ville moderne, de ses plages et de ses paysages désertiques.",
+    icon: "🏙️",
   },
   {
-    name: "N'Djamena",
-    location: "Tchad",
+    name: "Istanbul",
+    location: "Turquie · Europe et Asie",
     description:
-      "Découvrez la capitale, ses marchés, ses quartiers et les rives du Chari.",
-    icon: "🌅",
+      "Explorez une ville au carrefour des cultures, entre monuments historiques et grands bazars.",
+    icon: "🕌",
+  },
+  {
+    name: "Marrakech",
+    location: "Maroc · Afrique",
+    description:
+      "Parcourez la médina, les souks et les jardins de la ville rouge.",
+    icon: "🌴",
+  },
+  {
+    name: "New York",
+    location: "États-Unis · Amérique du Nord",
+    description:
+      "Découvrez les quartiers, les musées et les célèbres panoramas de la ville.",
+    icon: "🗽",
+  },
+  {
+    name: "Maldives",
+    location: "Océan Indien · Asie",
+    description:
+      "Évadez-vous sur des îles tropicales et profitez des plages et des eaux turquoise.",
+    icon: "🏝️",
   },
 ];
-
 function Header() {
   const links = [
     ["/", "Accueil"],
@@ -74,7 +94,7 @@ function Footer() {
     <footer className="footer">
       <div>
         <strong>Eré-Tour</strong>
-        <p>Billets d’avion · Hôtels · Découverte du Tchad</p>
+        <p>Billets d’avion, réservation d’hôtels et séjours pour découvrir des destinations au Tchad et partout dans le monde.</p>
       </div>
       <div className="footer-links">
   <Link to="/admin">Administration</Link>
@@ -303,7 +323,7 @@ function Home() {
               Demander un devis
             </Link>
             <Link to="/tourisme" className="button button-outline">
-              Découvrir le Tchad
+              Découvrir le monde
             </Link>
           </div>
         </div>
@@ -343,8 +363,7 @@ function Home() {
             <span className="card-icon blue">⌖</span>
             <h3>Tourisme</h3>
             <p>
-              Explorez les paysages, les parcs et les destinations du Tchad.
-            </p>
+              Explorez des villes, des plages et des paysages aux quatre coins du monde.</p>
             <Link to="/tourisme" className="text-link">
               Voir les destinations →
             </Link>
@@ -355,7 +374,7 @@ function Home() {
       <section className="section tinted">
         <div className="section-heading">
           <span className="eyebrow">À DÉCOUVRIR</span>
-          <h2>Le Tchad autrement</h2>
+          <h2>Le monde autrement</h2>
         </div>
         <DestinationCards items={destinations} />
         <div className="center">
@@ -428,8 +447,8 @@ function Tourism() {
   return (
     <PageIntro
       eyebrow="TOURISME"
-      title="Découvrez le Tchad"
-      description="Des paysages sahariens aux grands espaces naturels, préparez votre découverte du pays."
+      title="Découvrez le monde"
+      description="Explorez des destinations inspirantes aux quatre coins du monde et préparons ensemble votre prochain voyage."
     >
       <DestinationCards items={destinations} />
       <div className="info-banner">
@@ -533,11 +552,11 @@ function Contact() {
       <div className="contact-layout">
         <div className="contact-details card">
           <h2>Coordonnées de l’agence</h2>
-          <p><strong>Téléphone :</strong> à renseigner</p>
-          <p><strong>WhatsApp :</strong> à renseigner</p>
-          <p><strong>E-mail :</strong> à renseigner</p>
-          <p><strong>Adresse :</strong> à renseigner</p>
-          <p className="muted">N’Djamena, Tchad — à confirmer</p>
+          <p><strong>Téléphone :</strong> 64600002/94011996</p>
+          <p><strong>WhatsApp :</strong> 64600002</p>
+          <p><strong>E-mail :</strong> mahamatahmaty22@gmail.com</p>
+          <p><strong>Adresse :</strong> Avenue Gaourang, Rue 3.026, Bololo, en face du Cinquantenaire.</p>
+          <p className="muted">N’Djamena</p>
         </div>
 
         <form className="form-card" onSubmit={handleSubmit}>
